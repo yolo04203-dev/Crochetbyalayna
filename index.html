@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crochet by Alayna | Handmade Crochet Bags, Lipcases & Gifts</title>
+<meta name="description" content="Handmade crochet bags, lipcases, keychains, scrunchies and gifts by Alayna. Custom colours on every order, delivered across Pakistan. Order on WhatsApp.">
+<meta name="theme-color" content="#FBF6F1">
+<meta property="og:title" content="Crochet by Alayna">
+<meta property="og:description" content="Little crochet things, made just for you. Custom colours, delivered across Pakistan.">
+<meta property="og:image" content="/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6F1; --blush:#F6DCE0; --rose:#A8405F; --rose-d:#7E2C46; --pink:#F2B8C8;
+  --ink:#3B2A30; --muted:#5E4850; --soft:#8A6A73; --gold:#B8893A; --white:#fff;
+  --r-lg:28px; --r-md:20px; --shadow:0 20px 50px rgba(122,52,74,.18);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--rose)}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.serif{font-family:Fraunces,Georgia,serif}
+.script{font-family:Caveat,cursive;color:var(--rose);font-size:28px;line-height:1}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(36px,4.4vw,56px);font-weight:600;line-height:1.08}
+em{font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(122,52,74,.25)}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s var(--ease)}
+.btn:hover::after{left:140%}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-pink{background:var(--pink);color:var(--ink)}
+
+/* loader */
+#loader{position:fixed;inset:0;background:var(--cream);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader svg{animation:spin 1.4s linear infinite}
+#loader .script{font-size:30px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* top bar + header */
+.topbar{background:var(--ink);color:var(--cream);font-size:14px;font-weight:700;overflow:hidden;white-space:nowrap;padding:9px 0}
+.topbar .track{display:inline-flex;gap:48px;animation:marq 30s linear infinite;padding-left:48px}
+header{position:sticky;top:0;z-index:50;background:rgba(251,246,241,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(59,42,48,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 3px var(--blush);transition:transform .6s var(--ease)}
+.brand:hover img{transform:rotate(-12deg) scale(1.05)}
+.brand span{font-family:Fraunces,serif;font-size:21px;font-weight:600}
+.brand em{color:var(--rose)}
+.links{display:flex;align-items:center;gap:28px;font-weight:800}
+.links a{color:var(--ink);text-decoration:none;position:relative}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.links a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+.bag-btn{position:relative;width:48px;height:48px;border-radius:50%;border:0;background:var(--white);cursor:pointer;display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 0 0 1.5px #E6D3D8;transition:transform .3s var(--ease)}
+.bag-btn:hover{transform:scale(1.08)}
+.bag-count{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--rose);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--ease)}
+.bag-count.show{transform:scale(1)}
+.bag-btn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.95)}}
+.menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--white);cursor:pointer;box-shadow:inset 0 0 0 1.5px #E6D3D8}
+.right{display:flex;align-items:center;gap:12px}
+
+/* hero */
+.hero{position:relative;padding:48px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--blush);color:var(--rose-d);font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px}
+.hero h1{font-size:clamp(46px,6.4vw,86px);font-weight:600;line-height:1.02;margin:22px 0 20px}
+.hero h1 em{color:var(--rose)}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
+.loaded .hero h1 .w>span{transform:none}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:520px;margin:0 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.ticks{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px;font-weight:700;font-size:15px;color:var(--muted)}
+.ticks span{display:inline-flex;align-items:center;gap:8px}
+.ticks svg{color:var(--rose)}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.loaded .fade-up{opacity:1;transform:none}
+.d1{transition-delay:.35s!important}.d2{transition-delay:.5s!important}.d3{transition-delay:.65s!important}.d4{transition-delay:.8s!important}
+
+.collage{position:relative;height:580px}
+.blob{position:absolute;inset:40px 10px 10px 50px;background:var(--blush);border-radius:48% 52% 44% 56%/52% 46% 54% 48%;animation:morph 12s ease-in-out infinite}
+@keyframes morph{50%{border-radius:56% 44% 52% 48%/44% 56% 46% 54%}}
+.ph{position:absolute;border-radius:var(--r-lg);border:8px solid #fff;box-shadow:var(--shadow);overflow:hidden;transition:transform .6s var(--ease)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph-a{left:2%;top:40px;width:50%;aspect-ratio:4/5;--r:-5deg}
+.ph-b{right:0;top:0;width:44%;aspect-ratio:4/5;--r:6deg}
+.ph-c{right:12%;bottom:0;width:42%;aspect-ratio:1;--r:3deg}
+.float{animation:float 7s ease-in-out infinite}
+.ph-b.float{animation-delay:-2.3s}.ph-c.float{animation-delay:-4.6s}
+@keyframes float{0%,100%{translate:0 0;rotate:var(--r)}50%{translate:0 -14px;rotate:calc(var(--r) * -.4)}}
+.note{position:absolute;left:-10px;bottom:56px;background:#fff;border-radius:var(--r-md);padding:12px 20px;box-shadow:0 12px 30px rgba(122,52,74,.15);font-family:Caveat,cursive;font-size:26px;color:var(--rose);rotate:-5deg;animation:wobble 5s ease-in-out infinite}
+@keyframes wobble{50%{rotate:3deg}}
+.yarn{position:absolute;right:-18px;top:46%;animation:roll 9s ease-in-out infinite}
+@keyframes roll{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-30px) rotate(-200deg)}}
+.spark{position:absolute;color:var(--gold);animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(90deg)}}
+.heart{position:absolute;bottom:0;color:var(--pink);opacity:0;animation:rise linear forwards;pointer-events:none}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-560px) translateX(var(--x)) scale(1.1)}}
+
+/* marquee */
+.marquee{background:var(--rose);color:var(--cream);padding:18px 0;overflow:hidden;white-space:nowrap;rotate:-1.2deg;margin:0 -20px;width:calc(100% + 40px)}
+.marquee .track{display:inline-flex;gap:44px;font-family:Fraunces,serif;font-style:italic;font-size:30px;animation:marq 26s linear infinite;padding-left:44px}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+.mq-wrap{overflow:hidden;padding:14px 0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
+.center{text-align:center}
+
+/* shop */
+#shop{padding:110px 0 70px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.chip{min-height:44px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;font-weight:800;font-size:15px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #E6D3D8;transition:background .3s,color .3s,transform .3s var(--ease)}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--ink);color:var(--cream);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.card{background:#fff;border-radius:var(--r-lg);padding:12px;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease),opacity .45s;will-change:transform}
+.card:hover{box-shadow:0 24px 48px rgba(122,52,74,.16)}
+.card.hide{display:none}
+.card.pop{animation:pop .6s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.card .imgbox{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;border:0;padding:0;background:var(--blush)}
+.card .imgbox img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .imgbox img{transform:scale(1.08)}
+.card .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;color:var(--rose-d)}
+.card .peek{position:absolute;left:50%;bottom:14px;translate:-50% 20px;opacity:0;background:var(--ink);color:var(--cream);font-size:14px;font-weight:800;padding:9px 16px;border-radius:999px;transition:all .4s var(--ease);white-space:nowrap}
+.card:hover .peek{opacity:1;translate:-50% 0}
+.card .body{padding:16px 8px 6px;display:flex;flex-direction:column;gap:4px;flex-grow:1}
+.card .cat{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.card h3{font-size:21px;font-weight:600}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
+.price{font-weight:800;font-size:18px}
+.add{min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--blush);color:var(--rose-d);font-weight:800;font-size:15px;cursor:pointer;transition:background .3s,color .3s,transform .3s var(--ease)}
+.add:hover{background:var(--rose);color:#fff;transform:scale(1.05)}
+.add.added{background:var(--rose);color:#fff}
+
+/* custom */
+#custom{padding:30px 0 110px}
+.dark{background:var(--ink);color:var(--cream);border-radius:44px;padding:clamp(32px,5vw,76px);display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;position:relative;overflow:hidden}
+.dark .script{color:var(--pink)}
+.dark p{color:#E9DCE0;font-size:18px}
+.swatches{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 32px}
+.sw{width:54px;height:54px;border-radius:50%;cursor:pointer;border:3px solid var(--ink);box-shadow:0 0 0 1px rgba(251,246,241,.3);transition:transform .3s var(--ease),box-shadow .3s}
+.sw:hover{transform:scale(1.12)}
+.sw.on{box-shadow:0 0 0 3px var(--cream);transform:scale(1.12)}
+.preview{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.preview svg{width:min(320px,70vw);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
+.preview .yb{transition:fill .5s var(--ease)}
+.picked{font-family:Fraunces,serif;font-style:italic;font-size:40px;color:var(--cream)}
+.ring{position:absolute;border:2px dashed rgba(242,184,200,.18);border-radius:50%;animation:spin 60s linear infinite}
+
+/* how */
+#how{padding:0 0 110px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.stitch{position:absolute;top:58px;left:8%;width:84%;height:20px;z-index:0}
+.stitch path{stroke-dasharray:14 10;stroke-dashoffset:0}
+.stitch .mask{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.2s var(--ease)}
+.steps.in .stitch .mask{stroke-dashoffset:0}
+.step{background:#fff;border-radius:var(--r-lg);padding:30px;position:relative;z-index:1;transition:transform .4s var(--ease)}
+.step:hover{transform:translateY(-6px) rotate(-1deg)}
+.num{width:58px;height:58px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-family:Fraunces,serif;font-size:24px;font-weight:600;color:var(--rose-d);margin-bottom:16px}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted)}
+
+/* reviews */
+#reviews{background:var(--blush);padding:100px 0;position:relative;overflow:hidden}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.review{margin:0;background:#fff;border-radius:var(--r-lg);padding:30px}
+.stars{color:var(--gold);letter-spacing:4px;font-size:20px}
+.review blockquote{margin:14px 0 18px;font-family:Fraunces,serif;font-style:italic;font-size:20px;line-height:1.5}
+.review figcaption{font-weight:800;color:var(--muted)}
+.empty{background:#fff;border-radius:36px;padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;max-width:980px;margin:0 auto}
+.empty h3{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.empty p{margin:0;color:var(--muted)}
+
+/* insta */
+#insta{padding:100px 0}
+.igrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:36px}
+.igrid a{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;display:block}
+.igrid img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.igrid a::after{content:"";position:absolute;inset:0;background:rgba(168,64,95,.55);opacity:0;transition:opacity .4s}
+.igrid a:hover img{transform:scale(1.1)}
+.igrid a:hover::after{opacity:1}
+.igrid svg{position:absolute;inset:0;margin:auto;color:#fff;z-index:1;opacity:0;transform:scale(.6);transition:all .4s var(--ease)}
+.igrid a:hover svg{opacity:1;transform:scale(1)}
+
+/* faq */
+#faq{padding:0 0 110px}
+.faq{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.qa{background:#fff;border-radius:22px;overflow:hidden}
+.qa button{width:100%;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 26px;background:none;border:0;cursor:pointer;font-family:Fraunces,serif;font-size:20px;font-weight:600;color:var(--ink);text-align:left}
+.qa .pm{width:32px;height:32px;flex:none;border-radius:50%;background:var(--blush);color:var(--rose-d);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.qa.open .pm{transform:rotate(45deg);background:var(--rose);color:#fff}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{margin:0;padding:0 26px 24px;color:var(--muted)}
+
+/* footer */
+footer{background:var(--ink);color:var(--cream);padding:100px 0 36px;text-align:center;position:relative;overflow:hidden}
+footer h2{font-size:clamp(42px,6vw,76px);margin:6px 0 30px}
+footer h2 em{color:var(--pink)}
+footer .script{color:var(--pink);font-size:32px}
+.foot{margin-top:80px;padding-top:24px;border-top:1px solid rgba(251,246,241,.15);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#D9C8CE}
+.foot a{color:#D9C8CE}
+
+/* drawer + modal + toast */
+.scrim{position:fixed;inset:0;background:rgba(59,42,48,.45);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:all .4s;z-index:80}
+.scrim.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--cream);z-index:90;transform:translateX(100%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid #EADCE0}
+.dhead h3{font-size:26px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:22px;color:var(--ink);transition:transform .3s var(--ease)}
+.x:hover{transform:rotate(90deg)}
+.items{flex:1;overflow:auto;padding:18px 24px;display:flex;flex-direction:column;gap:14px}
+.line{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:10px;animation:pop .45s var(--ease) both}
+.line img{width:76px;height:76px;object-fit:cover;border-radius:12px}
+.line h4{margin:0;font-family:Fraunces,serif;font-size:17px}
+.line small{color:var(--soft);font-weight:700}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--blush);color:var(--rose-d);font-weight:800;cursor:pointer}
+.dfoot{padding:20px 24px 26px;border-top:1px solid #EADCE0;display:flex;flex-direction:column;gap:12px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:20px}
+.dfoot small{color:var(--soft)}
+.nothing{text-align:center;color:var(--muted);margin:auto;padding:40px 10px}
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;pointer-events:none}
+.mbox{background:var(--cream);border-radius:34px;max-width:920px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(30px) scale(.96);transition:all .45s var(--ease);position:relative}
+.modal.on{pointer-events:auto}
+.modal.on .mbox{opacity:1;transform:none}
+.mbox>img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.mbody{padding:40px 34px;display:flex;flex-direction:column;gap:14px}
+.mbody h3{font-size:34px}
+.mbody p{margin:0;color:var(--muted)}
+.mbox .x{position:absolute;top:14px;right:14px}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 140px;background:var(--ink);color:var(--cream);padding:14px 22px;border-radius:999px;font-weight:800;z-index:99;transition:translate .5s var(--ease);display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
+.toast.on{translate:-50% 0}
+.wa-fab{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;z-index:60;box-shadow:0 12px 30px rgba(37,211,102,.4);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--rose);z-index:100;width:0}
+
+/* responsive */
+@media (max-width:1020px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.stitch{display:none}
+  .igrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hero .wrap,.dark,.mbox{grid-template-columns:1fr}
+  .collage{height:460px;max-width:520px;width:100%;margin:0 auto}
+  .rgrid{grid-template-columns:1fr}
+  .empty{grid-template-columns:1fr;text-align:center}
+  .menu-btn{display:grid;place-items:center}
+  .links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:flex-start;gap:6px;background:var(--cream);padding:18px 28px 32px;font-size:26px;font-family:Fraunces,serif;box-shadow:0 20px 40px rgba(59,42,48,.12);border-top:1px solid #EADCE0}
+  .links.on{display:flex;animation:drop .45s var(--ease)}
+  .links a{padding:8px 0}
+  .links .btn{font-family:Nunito,sans-serif;font-size:17px;margin-top:12px}
+  .mbox>img{min-height:280px;max-height:380px}
+}
+@media (max-width:620px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .card{padding:8px;border-radius:22px}
+  .card h3{font-size:17px}
+  .card .row{flex-direction:column;align-items:stretch}
+  .card .peek{display:none}
+  .steps{grid-template-columns:1fr}
+  .brand span{font-size:18px}
+  .collage{height:400px}
+  .note{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.fade-up,.hero h1 .w>span{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div id="loader" aria-hidden="true">
+  <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#F2B8C8"/><path d="M10 26c14-6 30-6 44 4M8 36c16-8 34-6 48 4M16 50c10-12 24-20 40-20M22 10c4 16 4 32-2 48" fill="none" stroke="#A8405F" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <div class="script">stitching things together...</div>
+</div>
+
+<div class="topbar" aria-hidden="true"><div class="track">
+  <span>Handmade to order</span><span>✦</span><span>Custom colours on every piece</span><span>✦</span><span>Delivery all over Pakistan</span><span>✦</span><span>Free gift wrapping</span><span>✦</span>
+  <span>Handmade to order</span><span>✦</span><span>Custom colours on every piece</span><span>✦</span><span>Delivery all over Pakistan</span><span>✦</span><span>Free gift wrapping</span><span>✦</span>
+</div></div>
+
+<header id="hdr">
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Crochet by Alayna home">
+      <img src="images/logo.png" alt="" width="52" height="52">
+      <span>Crochet <em>by Alayna</em></span>
+    </a>
+    <div class="right">
+      <nav class="links" id="links" aria-label="Main">
+        <a href="#shop">Shop</a>
+        <a href="#custom">Customise</a>
+        <a href="#how">How to order</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-rose" href="#" data-wa="Hi Alayna! I'd like to place an order.">Order on WhatsApp</a>
+      </nav>
+      <button class="bag-btn" id="bagBtn" aria-label="Open your bag">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill fade-up">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>
+        Handmade in Pakistan, one stitch at a time
+      </span>
+      <h1 aria-label="Little crochet things, made just for you.">
+        <span class="w"><span style="transition-delay:.15s">Little</span></span>
+        <span class="w"><span style="transition-delay:.25s">crochet</span></span>
+        <span class="w"><span style="transition-delay:.35s">things,</span></span>
+        <span class="w"><span style="transition-delay:.45s"><em>made</em></span></span>
+        <span class="w"><span style="transition-delay:.55s"><em>just for you.</em></span></span>
+      </h1>
+      <p class="lead fade-up d2">Bags, lipcases, keychains and gifts, crocheted by hand in the colours you love. Pick a piece, choose your shades, and it arrives gift wrapped at your door.</p>
+      <div class="ctas fade-up d3">
+        <a class="btn btn-dark" href="#shop">Shop the collection</a>
+        <a class="btn btn-line" href="#custom">Customise yours</a>
+      </div>
+      <div class="ticks fade-up d4">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Made to order</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Gift wrapped</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Nationwide delivery</span>
+      </div>
+    </div>
+    <div class="collage fade-up d2" id="collage">
+      <div class="blob"></div>
+      <div class="ph ph-a float" data-depth="18"><img src="images/lilac-crossbody.jpg" alt="Lilac zipped crossbody bag"></div>
+      <div class="ph ph-b float" data-depth="30"><img src="images/strawberry-plushie.jpg" alt="Crochet strawberry plushie"></div>
+      <div class="ph ph-c float" data-depth="12"><img src="images/royal-lipcase.jpg" alt="Royal lipcase keychain"></div>
+      <div class="note">made with love ♡</div>
+      <svg class="yarn" width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#F2B8C8"/><path d="M10 26c14-6 30-6 44 4M8 36c16-8 34-6 48 4M16 50c10-12 24-20 40-20M22 10c4 16 4 32-2 48" fill="none" stroke="#A8405F" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg class="spark" style="top:4%;left:46%" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+      <svg class="spark" style="bottom:8%;left:8%;animation-delay:-1s" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+      <svg class="spark" style="top:38%;right:46%;animation-delay:-1.8s" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+    </div>
+  </div>
+</section>
+
+<div class="mq-wrap"><div class="marquee" aria-hidden="true"><div class="track">
+  <span>Handbags</span><span>✦</span><span>Lipcases</span><span>✦</span><span>Keychains</span><span>✦</span><span>Scrunchies</span><span>✦</span><span>Plushies</span><span>✦</span><span>Coasters</span><span>✦</span><span>Gift sets</span><span>✦</span>
+  <span>Handbags</span><span>✦</span><span>Lipcases</span><span>✦</span><span>Keychains</span><span>✦</span><span>Scrunchies</span><span>✦</span><span>Plushies</span><span>✦</span><span>Coasters</span><span>✦</span><span>Gift sets</span><span>✦</span>
+</div></div></div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="script">the collection</div><h2>Shop the favourites</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter products"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="wrap">
+    <div class="dark rv">
+      <div class="ring" style="width:620px;height:620px;right:-200px;top:-180px" aria-hidden="true"></div>
+      <div style="position:relative">
+        <div class="script">made your way</div>
+        <h2 style="margin:6px 0 16px">Your colours, <em style="color:var(--pink)">your piece.</em></h2>
+        <p style="margin:0">Every item can be made in your favourite shades. Tap a colour to preview it, then send us your pick on WhatsApp and we will start stitching.</p>
+        <div class="swatches" id="swatches" role="group" aria-label="Choose a colour"></div>
+        <a class="btn btn-pink" href="#" id="customBtn">Request this colour</a>
+      </div>
+      <div class="preview" aria-live="polite">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="yb" id="yb" cx="100" cy="100" r="80" fill="#F2B8C8"/>
+          <g fill="none" stroke="rgba(0,0,0,.22)" stroke-width="4" stroke-linecap="round">
+            <path d="M30 80c40-20 100-20 140 10"/><path d="M24 110c50-26 110-20 150 12"/><path d="M50 160c30-40 76-62 124-64"/><path d="M70 30c14 50 14 100-6 150"/><path d="M110 24c10 40 6 100-20 150"/>
+          </g>
+          <path d="M168 140c18 10 24 30 10 44" fill="none" stroke="#FBF6F1" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+        </svg>
+        <div><div class="script" style="color:var(--pink)">you picked</div><div class="picked" id="picked">Blush</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="center rv" style="margin-bottom:44px"><div class="script">easy peasy</div><h2>How ordering works</h2></div>
+    <div class="steps rv" id="steps">
+      <svg class="stitch" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+        <defs><mask id="m"><path class="mask" d="M0 10 Q250 0 500 10 T1000 10" stroke="#fff" stroke-width="8" fill="none"/></mask></defs>
+        <path d="M0 10 Q250 0 500 10 T1000 10" stroke="#A8405F" stroke-width="3" fill="none" mask="url(#m)"/>
+      </svg>
+      <div class="step"><div class="num">01</div><h3>Pick a piece</h3><p>Add favourites to your bag, or send us a photo of what you have in mind.</p></div>
+      <div class="step"><div class="num">02</div><h3>Choose colours</h3><p>Tell us your shades and any extras like pearls, charms or a name tag.</p></div>
+      <div class="step"><div class="num">03</div><h3>We stitch it</h3><p>Your piece is crocheted by hand, usually within 5 to 7 days.</p></div>
+      <div class="step"><div class="num">04</div><h3>Delivered to you</h3><p>Gift wrapped and sent to your door anywhere in Pakistan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="center rv" style="margin-bottom:40px"><div class="script">kind words</div><h2>Loved by our customers</h2></div>
+    <div id="reviewsBox"></div>
+  </div>
+</section>
+
+<section id="insta">
+  <div class="wrap">
+    <div class="head rv" style="margin-bottom:0">
+      <div><div class="script">follow along</div><h2>@crochetbyalayna</h2></div>
+      <a class="btn btn-dark" href="https://www.instagram.com/crochetbyalayna" target="_blank" rel="noopener">Follow on Instagram</a>
+    </div>
+    <div class="igrid rv" id="igrid"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="center rv" style="margin-bottom:34px">Good to know</h2>
+    <div class="faq rv" id="faqBox"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="script rv">ready when you are</div>
+    <h2 class="rv">Let's make something <em>cute.</em></h2>
+    <div class="ctas rv" style="justify-content:center">
+      <a class="btn btn-pink" href="#" data-wa="Hi Alayna! I'd like to place an order.">Order on WhatsApp</a>
+      <a class="btn" style="color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)" href="https://www.instagram.com/crochetbyalayna" target="_blank" rel="noopener">Follow @crochetbyalayna</a>
+    </div>
+    <div class="foot">
+      <span>© <span id="yr">2026</span> Crochet by Alayna. Handmade with love in Pakistan.</span>
+      <span>Website by <a href="https://zokx.org" target="_blank" rel="noopener">Zokx Technologies</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" href="#" data-wa="Hi Alayna! I have a question." aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.6.9 1-3.5-.2-.4C3 15.8 2.5 14 2.5 12 2.5 6.8 6.8 2.5 12 2.5S21.5 6.8 21.5 12 17.2 21.8 12 21.8zm0-21.3C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.5 23.5l6-1.6c1.7.9 3.6 1.4 5.5 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>
+</a>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+  <div class="dhead"><h3>Your bag</h3><button class="x" id="closeBag" aria-label="Close bag">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="dfoot">
+    <div class="total"><span>Total</span><span id="total">Rs. 0</span></div>
+    <small>Delivery charges are confirmed on WhatsApp.</small>
+    <a class="btn btn-rose" href="#" id="checkout">Checkout on WhatsApp</a>
+  </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <img id="mImg" src="images/logo.png" alt="">
+    <div class="mbody">
+      <span class="pill" id="mCat" style="align-self:flex-start">Bags</span>
+      <h3 id="mTitle">Product</h3>
+      <div class="price" id="mPrice" style="font-size:24px">Rs. 0</div>
+      <p id="mDesc"></p>
+      <p style="font-weight:700;color:var(--ink)">Want it in another colour? Just mention it at checkout.</p>
+      <button class="btn btn-dark" id="mAdd" style="margin-top:8px">Add to bag</button>
+    </div>
+    <button class="x" id="closeModal" aria-label="Close">×</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"><span>♡</span><span id="toastTxt">Added to bag</span></div>
+
+<script>
+/* ======== EDIT THESE ======== */
+// WhatsApp number in international format, no + or spaces (e.g. 923001234567)
+const WHATSAPP = "923048348001";
+
+// Real customer reviews only. Copy them from DMs or WhatsApp with the customer's permission.
+// Example: { name: "Ayesha", city: "Karachi", text: "Loved my bag!", stars: 5 }
+const REVIEWS = [];
+
+const PRODUCTS = [
+  { id:"aesthetic-handbag", name:"Aesthetic handbag", cat:"bags", price:3200, img:"images/aesthetic-handbag.jpg", desc:"A soft striped shoulder bag in blush and white with a pearl button closure. Roomy enough for your phone, wallet and lip gloss." },
+  { id:"zipped-crossbody", name:"Zipped crossbody bag", cat:"bags", price:3500, img:"images/lilac-crossbody.jpg", desc:"Lilac and cream stripes with a secure zip and a long strap to wear across the body." },
+  { id:"striped-shoulder", name:"Striped shoulder bag", cat:"bags", price:2900, img:"images/black-handbag.jpg", desc:"A classic black and white slouchy bag that goes with everything." },
+  { id:"royal-lipcase", name:"Royal lipcase", cat:"lipcases", price:1400, img:"images/royal-lipcase.jpg", desc:"Burgundy lipcase keychain topped with a gold trim and pearls. Clips onto any bag." },
+  { id:"pretty-lipcase", name:"Pretty lipcase", cat:"lipcases", price:1200, img:"images/pretty-lipcase.jpg", desc:"Pink and white checks with tiny pearls. Keeps your lip balm safe and always on hand." },
+  { id:"strawberry-keychain", name:"Strawberry match keychain", cat:"keychains", price:1100, img:"images/strawberry-keychain.jpg", desc:"Two pearl blossoms in mint and pink on a gold clasp. Perfect to match with your bestie." },
+  { id:"blossom-keychain", name:"Blossom keychain", cat:"keychains", price:1000, img:"images/flower-keychain.jpg", desc:"A cluster of navy, pink and sky blossoms with pearls and a daisy charm." },
+  { id:"duo-keychains", name:"Duo keychain set", cat:"keychains", price:1800, img:"images/duo-keychains.jpg", desc:"Two flower keychains in soft pastels. One for you, one for someone you love." },
+  { id:"ruffle-scrunchie", name:"Ruffle scrunchie", cat:"scrunchies", price:1000, img:"images/pink-scrunchie.jpg", desc:"A fluffy ruffle scrunchie with a sparkly pink edge. Gentle on your hair." },
+  { id:"strawberry-plushie", name:"Strawberry plushie", cat:"gifts", price:2500, img:"images/strawberry-plushie.jpg", desc:"A squishy hand stitched strawberry with heart seeds. The sweetest little gift." },
+  { id:"coaster-set", name:"Set of 3 coasters", cat:"gifts", price:1600, img:"images/coasters.jpg", desc:"Pink swirl coasters that make any desk or table feel cosy." },
+  { id:"bottle-cover", name:"Royal bottle cover", cat:"gifts", price:1500, img:"images/bottle-cover.jpg", desc:"Navy and rose bottle sleeve with a shell stitch band. Keeps drinks cool and cute." }
+];
+/* ============================ */
+
+const CATS = { all:"All", bags:"Bags", lipcases:"Lipcases", keychains:"Keychains", scrunchies:"Scrunchies", gifts:"Gifts & home" };
+const SW = [["Blush","#F2B8C8"],["Lilac","#CDB8E8"],["Mint","#BFE3CF"],["Sky","#B9D4F0"],["Butter","#F6E3A1"],["Cherry","#B8304F"],["Navy","#2E3A66"],["Noir","#1E1619"]];
+const FAQ = [
+  ["How long does an order take?","Most pieces are ready within 5 to 7 days, then delivery takes a few more days depending on your city."],
+  ["Can I choose my own colours?","Yes! Every item can be made in your colours. Use the colour picker above or mention your shades at checkout."],
+  ["Do you deliver all over Pakistan?","Yes, we deliver nationwide. Delivery charges are confirmed with you on WhatsApp before we start."],
+  ["How do I pay?","We will share payment options on WhatsApp when you confirm your order."],
+  ["Can I order a gift set?","Of course. Add a few pieces to your bag and mention it is a gift, and we will wrap them together."]
+];
+
+const $ = (s, el=document) => el.querySelector(s);
+const fmt = n => "Rs. " + n.toLocaleString("en-PK");
+const wa = msg => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+const store = { get(){ try{ return JSON.parse(localStorage.getItem("cba-bag")) || {}; }catch(e){ return {}; } }, set(v){ try{ localStorage.setItem("cba-bag", JSON.stringify(v)); }catch(e){} } };
+let bag = store.get();
+
+/* loader */
+window.addEventListener("load", () => { setTimeout(() => { $("#loader").classList.add("done"); document.body.classList.add("loaded"); }, 650); });
+setTimeout(() => { $("#loader").classList.add("done"); document.body.classList.add("loaded"); }, 2500);
+$("#yr").textContent = new Date().getFullYear();
+
+/* whatsapp links */
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+
+/* header + progress */
+const onScroll = () => {
+  $("#hdr").classList.toggle("scrolled", scrollY > 10);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $("#progress").style.width = (h > 0 ? scrollY / h * 100 : 0) + "%";
+};
+addEventListener("scroll", onScroll, { passive:true }); onScroll();
+
+/* mobile menu */
+const links = $("#links");
+$("#menuBtn").addEventListener("click", e => { const on = links.classList.toggle("on"); e.currentTarget.setAttribute("aria-expanded", on); });
+links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("on")));
+
+/* filters + grid */
+let cat = "all";
+$("#filters").innerHTML = Object.entries(CATS).map(([k,v]) => `<button class="chip${k==="all"?" on":""}" data-cat="${k}">${v}</button>`).join("");
+$("#grid").innerHTML = PRODUCTS.map((p,i) => `
+  <article class="card rv" data-cat="${p.cat}" style="transition-delay:${(i%4)*.08}s">
+    <button class="imgbox" data-open="${p.id}" aria-label="Quick view ${p.name}">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      <span class="tag">Handmade</span>
+      <span class="peek">Quick view</span>
+    </button>
+    <div class="body">
+      <div class="cat">${CATS[p.cat]}</div>
+      <h3>${p.name}</h3>
+      <div class="row"><span class="price">${fmt(p.price)}</span><button class="add" data-add="${p.id}">Add to bag</button></div>
+    </div>
+  </article>`).join("");
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  cat = b.dataset.cat;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
+  let n = 0;
+  document.querySelectorAll(".card").forEach(c => {
+    const show = cat === "all" || c.dataset.cat === cat;
+    c.classList.toggle("hide", !show);
+    c.classList.remove("pop");
+    if (show) { void c.offsetWidth; c.style.animationDelay = (n++ * .06) + "s"; c.classList.add("pop", "in"); }
+  });
+});
+
+/* card tilt */
+if (matchMedia("(hover:hover)").matches) {
+  document.querySelectorAll(".card").forEach(c => {
+    c.addEventListener("mousemove", e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`;
+    });
+    c.addEventListener("mouseleave", () => c.style.transform = "");
+  });
+}
+
+/* bag */
+const byId = id => PRODUCTS.find(p => p.id === id);
+function renderBag(){
+  const ids = Object.keys(bag).filter(id => bag[id] > 0 && byId(id));
+  const count = ids.reduce((s,id) => s + bag[id], 0);
+  const total = ids.reduce((s,id) => s + bag[id] * byId(id).price, 0);
+  const bc = $("#bagCount"); bc.textContent = count; bc.classList.toggle("show", count > 0);
+  $("#total").textContent = fmt(total);
+  $("#items").innerHTML = ids.length ? ids.map(id => { const p = byId(id); return `
+    <div class="line"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><small>${fmt(p.price)}</small></div>
+      <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Remove one">−</button><b>${bag[id]}</b><button data-q="${id}" data-d="1" aria-label="Add one">+</button></div></div>`; }).join("")
+    : `<div class="nothing"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#F6DCE0"/><path d="M10 26c14-6 30-6 44 4M8 36c16-8 34-6 48 4M22 10c4 16 4 32-2 48" fill="none" stroke="#A8405F" stroke-width="2.4" stroke-linecap="round"/></svg><p class="serif" style="font-size:22px;margin:12px 0 4px;color:var(--ink)">Your bag is empty</p><p style="margin:0">Add something cute from the shop.</p></div>`;
+  const lines = ids.map(id => `• ${byId(id).name} x${bag[id]} = ${fmt(bag[id]*byId(id).price)}`).join("\n");
+  $("#checkout").href = wa(`Hi Alayna! I'd like to order:\n${lines}\n\nTotal: ${fmt(total)}\n\nName:\nCity:\nColour preferences:`);
+  $("#checkout").target = "_blank";
+  $("#checkout").style.pointerEvents = ids.length ? "" : "none";
+  $("#checkout").style.opacity = ids.length ? "" : ".5";
+  document.querySelectorAll(".add").forEach(b => { const on = bag[b.dataset.add] > 0; b.classList.toggle("added", on); b.textContent = on ? "In bag ♡" : "Add to bag"; });
+  store.set(bag);
+}
+function add(id){
+  bag[id] = (bag[id] || 0) + 1; renderBag();
+  const b = $("#bagBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+  toast(byId(id).name + " added to bag");
+}
+let tt; function toast(t){ $("#toastTxt").textContent = t; $("#toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("#toast").classList.remove("on"), 2200); }
+const scrim = $("#scrim"), drawer = $("#drawer"), modal = $("#modal");
+function openBag(){ drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden","false"); }
+function closeAll(){ drawer.classList.remove("on"); modal.classList.remove("on"); scrim.classList.remove("on"); drawer.setAttribute("aria-hidden","true"); }
+$("#bagBtn").addEventListener("click", openBag);
+$("#closeBag").addEventListener("click", closeAll);
+$("#closeModal").addEventListener("click", closeAll);
+scrim.addEventListener("click", closeAll);
+modal.addEventListener("click", e => { if (e.target === modal) closeAll(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+$("#items").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (!b) return; bag[b.dataset.q] = Math.max(0, (bag[b.dataset.q]||0) + +b.dataset.d); renderBag(); });
+$("#grid").addEventListener("click", e => {
+  const a = e.target.closest("[data-add]"); if (a) { add(a.dataset.add); return; }
+  const o = e.target.closest("[data-open]"); if (o) openModal(o.dataset.open);
+});
+function openModal(id){
+  const p = byId(id);
+  $("#mImg").src = p.img; $("#mImg").alt = p.name; $("#mCat").textContent = CATS[p.cat];
+  $("#mTitle").textContent = p.name; $("#mPrice").textContent = fmt(p.price); $("#mDesc").textContent = p.desc;
+  $("#mAdd").onclick = () => { add(id); closeAll(); setTimeout(openBag, 350); };
+  modal.classList.add("on"); scrim.classList.add("on");
+}
+renderBag();
+
+/* swatches */
+let sw = 0;
+function renderSw(){
+  $("#swatches").innerHTML = SW.map((s,i) => `<button class="sw${i===sw?" on":""}" data-i="${i}" style="background:${s[1]}" aria-label="${s[0]}" aria-pressed="${i===sw}"></button>`).join("");
+  $("#yb").setAttribute("fill", SW[sw][1]); $("#picked").textContent = SW[sw][0];
+  $("#customBtn").href = wa(`Hi Alayna! I'd like a custom piece in ${SW[sw][0]}. Here's what I have in mind:`);
+  $("#customBtn").target = "_blank";
+}
+$("#swatches").addEventListener("click", e => { const b = e.target.closest(".sw"); if (!b) return; sw = +b.dataset.i; renderSw(); });
+renderSw();
+
+/* reviews */
+if (REVIEWS.length) {
+  $("#reviewsBox").innerHTML = `<div class="rgrid">` + REVIEWS.map((r,i) => `
+    <figure class="review rv" style="transition-delay:${(i%3)*.1}s"><div class="stars" aria-label="${r.stars||5} stars">${"★".repeat(r.stars||5)}</div>
+    <blockquote>${r.text.replace(/</g,"&lt;")}</blockquote><figcaption>${r.name}${r.city ? ", " + r.city : ""}</figcaption></figure>`).join("") + `</div>`;
+} else {
+  $("#reviewsBox").innerHTML = `<div class="empty rv"><div><h3>Got your piece? Show it off!</h3><p>Post a photo with your Crochet by Alayna order, tag <b>@crochetbyalayna</b>, and your review could be featured right here.</p></div><a class="btn btn-rose" href="https://www.instagram.com/crochetbyalayna" target="_blank" rel="noopener">Tag us on Instagram</a></div>`;
+}
+
+/* instagram strip */
+$("#igrid").innerHTML = ["aesthetic-handbag","strawberry-keychain","bottle-cover","pink-scrunchie","coasters","duo-keychains"].map(n =>
+  `<a href="https://www.instagram.com/crochetbyalayna" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="images/${n}.jpg" alt="" loading="lazy"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>`).join("");
+
+/* faq */
+$("#faqBox").innerHTML = FAQ.map((f,i) => `<div class="qa${i===0?" open":""}"><button aria-expanded="${i===0}">${f[0]}<span class="pm" aria-hidden="true">+</span></button><div class="ans"><div><p>${f[1]}</p></div></div></div>`).join("");
+$("#faqBox").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const qa = b.parentElement, on = !qa.classList.contains("open");
+  document.querySelectorAll(".qa").forEach(q => { q.classList.remove("open"); q.firstElementChild.setAttribute("aria-expanded","false"); });
+  if (on) { qa.classList.add("open"); b.setAttribute("aria-expanded","true"); }
+});
+
+/* scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold:.12, rootMargin:"0px 0px -40px 0px" });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* hero parallax */
+const col = $("#collage");
+if (matchMedia("(hover:hover)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  addEventListener("mousemove", e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    col.querySelectorAll("[data-depth]").forEach(el => { const d = +el.dataset.depth; el.style.transform = `translate(${x*d}px, ${y*d}px)`; });
+  });
+}
+
+/* floating hearts in hero */
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  setInterval(() => {
+    if (document.hidden || scrollY > innerHeight) return;
+    const h = document.createElement("span");
+    h.className = "heart"; h.textContent = "♡"; h.setAttribute("aria-hidden","true");
+    h.style.left = (10 + Math.random() * 80) + "%";
+    h.style.fontSize = (16 + Math.random() * 18) + "px";
+    h.style.setProperty("--x", (Math.random() * 80 - 40) + "px");
+    h.style.animationDuration = (5 + Math.random() * 3) + "s";
+    col.appendChild(h);
+    setTimeout(() => h.remove(), 8500);
+  }, 900);
+}
+</script>
+</body>
+</html>
