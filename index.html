@@ -155,6 +155,9 @@ header.scrolled{box-shadow:0 6px 24px rgba(59,42,48,.08)}
 .add{min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--blush);color:var(--rose-d);font-weight:800;font-size:15px;cursor:pointer;transition:background .3s,color .3s,transform .3s var(--ease)}
 .add:hover{background:var(--rose);color:#fff;transform:scale(1.05)}
 .add.added{background:var(--rose);color:#fff}
+.vars{display:flex;gap:6px;margin-top:8px}
+.var{min-height:36px;padding:6px 14px;border-radius:999px;border:0;cursor:pointer;font-weight:800;font-size:13px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #E6D3D8;transition:all .25s}
+.var.on{background:var(--ink);color:var(--cream);box-shadow:none}
 
 /* custom */
 #custom{padding:30px 0 110px}
@@ -526,7 +529,7 @@ const PRODUCTS = [
   { id:"blossom-keychain", name:"Blossom keychain", cat:"keychains", price:400, img:"images/flower-keychain.jpg", desc:"A cluster of navy, pink and sky blossoms with pearls and a daisy charm." },
   { id:"mini-bag-keychain", name:"Mini bag keychain", cat:"keychains", price:450, img:"images/mini-bag-keychain.jpg", desc:"A tiny sky blue and white bag on a keyring, finished with a daisy charm." },
   { id:"duo-keychains", name:"Duo keychain set (2 pcs)", cat:"keychains", price:800, img:"images/duo-keychains.jpg", desc:"Two flower keychains in soft pastels. One for you, one for someone you love." },
-  { id:"bow-arm-warmers", name:"Bow arm warmers (set of 2)", cat:"accessories", price:1000, img:"images/bow-arm-warmers.jpg", desc:"A pair of cosy black fingerless arm warmers with white bows and scalloped white trim. Rs. 1,000 for the set of 2." },
+  { id:"bow-arm-warmers", name:"Bow arm warmers", cat:"accessories", price:500, variants:[{key:"single",label:"Single",price:500},{key:"pair",label:"Pair",price:1000}], img:"images/bow-arm-warmers.jpg", desc:"Cosy black fingerless arm warmers with white bows and scalloped white trim. Rs. 500 for one, Rs. 1,000 for the pair." },
   { id:"ruffle-scrunchie", name:"Ruffle scrunchie", cat:"scrunchies", price:500, img:"images/pink-scrunchie.jpg", desc:"A fluffy ruffle scrunchie with a sparkly pink edge. Gentle on your hair." },
   { id:"black-scrunchie", name:"Black and white scrunchie", cat:"scrunchies", price:500, img:"images/black-scrunchie.jpg", desc:"A bold black ruffle scrunchie with a white centre. Goes with every outfit." },
   { id:"strawberry-plushie", name:"Strawberry plushie", cat:"gifts", price:2500, img:"images/strawberry-plushie.jpg", desc:"A squishy hand stitched strawberry with heart seeds. The sweetest little gift." },
@@ -587,7 +590,8 @@ $("#grid").innerHTML = PRODUCTS.map((p,i) => `
     <div class="body">
       <div class="cat">${CATS[p.cat]}</div>
       <h3>${p.name}</h3>
-      <div class="row"><span class="price">${fmt(p.price)}</span>${p.price == null ? `<a class="add" style="text-decoration:none;text-align:center" href="${wa(`Hi Alayna! What is the price of the ${p.name}?`)}" target="_blank" rel="noopener">Ask price</a>` : `<button class="add" data-add="${p.id}">Add to bag</button>`}</div>
+      ${p.variants ? `<div class="vars" role="group" aria-label="Choose option">${p.variants.map((v,i) => `<button type="button" class="var${i===0?" on":""}" data-var="${p.id}|${v.key}" aria-pressed="${i===0}">${v.label}</button>`).join("")}</div>` : ""}
+      <div class="row"><span class="price" id="price-${p.id}">${fmt(p.variants ? p.variants[0].price : p.price)}</span>${p.price == null ? `<a class="add" style="text-decoration:none;text-align:center" href="${wa(`Hi Alayna! What is the price of the ${p.name}?`)}" target="_blank" rel="noopener">Ask price</a>` : `<button class="add" data-add="${p.variants ? p.id + "|" + p.variants[0].key : p.id}">Add to bag</button>`}</div>
     </div>
   </article>`).join("");
 $("#filters").addEventListener("click", e => {
@@ -616,17 +620,24 @@ if (matchMedia("(hover:hover)").matches) {
 
 /* bag */
 const byId = id => PRODUCTS.find(p => p.id === id);
+const sel = {};
+const item = key => {
+  const [id, v] = key.split("|"); const p = byId(id); if (!p) return null;
+  if (!p.variants) return v ? null : p;
+  const o = p.variants.find(x => x.key === v); if (!o) return null;
+  return { ...p, name: `${p.name} (${o.label.toLowerCase()})`, price: o.price };
+};
 function renderBag(){
-  const ids = Object.keys(bag).filter(id => bag[id] > 0 && byId(id) && byId(id).price != null);
+  const ids = Object.keys(bag).filter(id => bag[id] > 0 && item(id) && item(id).price != null);
   const count = ids.reduce((s,id) => s + bag[id], 0);
-  const total = ids.reduce((s,id) => s + bag[id] * (byId(id).price || 0), 0);
+  const total = ids.reduce((s,id) => s + bag[id] * (item(id).price || 0), 0);
   const bc = $("#bagCount"); bc.textContent = count; bc.classList.toggle("show", count > 0);
   $("#total").textContent = fmt(total);
-  $("#items").innerHTML = ids.length ? ids.map(id => { const p = byId(id); return `
+  $("#items").innerHTML = ids.length ? ids.map(id => { const p = item(id); return `
     <div class="line"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><small>${fmt(p.price)}</small></div>
       <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Remove one">−</button><b>${bag[id]}</b><button data-q="${id}" data-d="1" aria-label="Add one">+</button></div></div>`; }).join("")
     : `<div class="nothing"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#F6DCE0"/><path d="M10 26c14-6 30-6 44 4M8 36c16-8 34-6 48 4M22 10c4 16 4 32-2 48" fill="none" stroke="#A8405F" stroke-width="2.4" stroke-linecap="round"/></svg><p class="serif" style="font-size:22px;margin:12px 0 4px;color:var(--ink)">Your bag is empty</p><p style="margin:0">Add something cute from the shop.</p></div>`;
-  const lines = ids.map(id => `• ${byId(id).name} x${bag[id]} = ${fmt(bag[id]*byId(id).price)}`).join("\n");
+  const lines = ids.map(id => `• ${item(id).name} x${bag[id]} = ${fmt(bag[id]*item(id).price)}`).join("\n");
   $("#checkout").href = wa(`Hi Alayna! I'd like to order:\n${lines}\n\nTotal: ${fmt(total)}\n\nName:\nCity:\nColour preferences:`);
   $("#checkout").target = "_blank";
   $("#checkout").style.pointerEvents = ids.length ? "" : "none";
@@ -637,7 +648,7 @@ function renderBag(){
 function add(id){
   bag[id] = (bag[id] || 0) + 1; renderBag();
   const b = $("#bagBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
-  toast(byId(id).name + " added to bag");
+  toast(item(id).name + " added to bag");
 }
 let tt; function toast(t){ $("#toastTxt").textContent = t; $("#toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("#toast").classList.remove("on"), 2200); }
 const scrim = $("#scrim"), drawer = $("#drawer"), modal = $("#modal");
@@ -651,15 +662,25 @@ modal.addEventListener("click", e => { if (e.target === modal) closeAll(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 $("#items").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (!b) return; bag[b.dataset.q] = Math.max(0, (bag[b.dataset.q]||0) + +b.dataset.d); renderBag(); });
 $("#grid").addEventListener("click", e => {
+  const v = e.target.closest("[data-var]");
+  if (v) {
+    const [id, key] = v.dataset.var.split("|"); sel[id] = key;
+    v.parentElement.querySelectorAll(".var").forEach(b => { const on = b === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    $("#price-" + id).textContent = fmt(item(v.dataset.var).price);
+    v.closest(".card").querySelector("[data-add]").dataset.add = v.dataset.var;
+    renderBag(); return;
+  }
   const a = e.target.closest("[data-add]"); if (a) { add(a.dataset.add); return; }
   const o = e.target.closest("[data-open]"); if (o) openModal(o.dataset.open);
 });
 function openModal(id){
-  const p = byId(id);
+  const base = byId(id);
+  const key = base.variants ? id + "|" + (sel[id] || base.variants[0].key) : id;
+  const p = item(key);
   $("#mImg").src = p.img; $("#mImg").alt = p.name; $("#mCat").textContent = CATS[p.cat];
   $("#mTitle").textContent = p.name; $("#mPrice").textContent = fmt(p.price); $("#mDesc").textContent = p.desc;
   if (p.price == null) { $("#mAdd").textContent = "Ask price on WhatsApp"; $("#mAdd").onclick = () => { window.open(wa(`Hi Alayna! What is the price of the ${p.name}?`), "_blank"); }; }
-  else { $("#mAdd").textContent = "Add to bag"; $("#mAdd").onclick = () => { add(id); closeAll(); setTimeout(openBag, 350); }; }
+  else { $("#mAdd").textContent = "Add to bag"; $("#mAdd").onclick = () => { add(key); closeAll(); setTimeout(openBag, 350); }; }
   modal.classList.add("on"); scrim.classList.add("on");
 }
 renderBag();
